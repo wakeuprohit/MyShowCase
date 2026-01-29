@@ -30,7 +30,7 @@ export default function App() {
   return (
     <>
       <BrowserRouter>
-        <div className="bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 min-h-screen">
+        <div className="bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 min-h-screen w-full  transition-colors duration-300">
           <Navbar />
           <Routes>
             <Route path="/" element={<Home />} />
