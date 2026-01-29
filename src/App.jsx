@@ -8,6 +8,7 @@ import Projects from "./component/Projects.jsx";
 // import { useSelector } from "react-redux";
 import { useEffect, useContext } from "react";
 import { ThemeStore } from "./component/ThemeContext.jsx";
+import ScrollToTopButton from "./component/ScrollToTopButton.jsx";
 
 export default function App() {
   // const dark = useSelector((state) => state.theme.dark);
@@ -30,14 +31,24 @@ export default function App() {
   return (
     <>
       <BrowserRouter>
-        <div className="bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 min-h-screen w-full  transition-colors duration-300">
+        <div
+          className="min-h-[calc(100dvh-80px)]
+  w-full
+  pt-[80px]
+  bg-white dark:bg-gray-950
+  text-gray-900 dark:text-gray-100
+  overflow-x-hidden"
+        >
           <Navbar />
+          <main className="flex-1 pt-[88px]">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="*" element={<NotFound />} />
             <Route path="/projects" element={<Projects />} />
           </Routes>
+          </main>
           <Footer />
+          <ScrollToTopButton/>
         </div>
       </BrowserRouter>
     </>
